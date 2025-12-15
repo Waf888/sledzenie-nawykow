@@ -1,24 +1,41 @@
-﻿namespace sledzenie_nawykow
+﻿using Plugin.LocalNotification;
+
+namespace sledzenie_nawykow
 {
+
     public partial class MainPage : ContentPage
     {
-        int count = 0;
+        int waterCount = 0;
 
         public MainPage()
         {
             InitializeComponent();
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
+        void OnAddWaterClicked(object sender, EventArgs e)
         {
-            count++;
+            waterCount++;
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
+            WaterLabel.Text = $"Wypite szklanki: {waterCount}";
 
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            if (waterCount == 1)
+                BottleImage.Source = "butelka1.png";
+            else if (waterCount == 2)
+                BottleImage.Source = "butelka2.png";
+            else if (waterCount == 3)
+                BottleImage.Source = "butelka3.png";
+            else if (waterCount == 4)
+                BottleImage.Source = "butelka4.png";
+            else if (waterCount == 5)
+                BottleImage.Source = "butelka5.png";
+            else if (waterCount == 6)
+                BottleImage.Source = "butelka6.png";
+            else if (waterCount == 7)
+                BottleImage.Source = "butelka7.png";
+            else if (waterCount >= 8)
+                BottleImage.Source = "butelka8.png";
         }
     }
 }
+
+
