@@ -4,8 +4,8 @@
              x:Class="sledzenie_nawykow.MainPage">
 
     <VerticalStackLayout
-        Spacing="30"
-        Padding="20"
+        Spacing="8"
+        Padding="8"
         VerticalOptions="Center">
 
             <Label
@@ -34,6 +34,45 @@
             CornerRadius="30"
             Clicked="OnAddWaterClicked" />
 
-        </VerticalStackLayout>
+            <Button
+            Text="Resetuj dzień"
+            FontSize="20"
+            BackgroundColor="#2196F3"
+            TextColor="White"
+            CornerRadius="30"
+            Clicked="ResetButton" />
+
+        <Button Text="Pokaż powiadomienie"
+                Clicked="OnShowNotificationClicked"
+                            FontSize="20"
+            BackgroundColor="#2196F3"
+            TextColor="White"
+            CornerRadius="30"/>
+        
+        <Button Text="Codzienny Trening"
+                Clicked="ShowDailyNotification"
+                            FontSize="20"
+            BackgroundColor="#2196F3"
+            TextColor="White"
+            CornerRadius="30"/>
+        
+        <Label Text="Wybierz datę:" />
+        
+        <DatePicker x:Name="datePicker"
+                Format="dd.MM.yyyy"/>
+
+        <Label Text="Wybierz godzinę:" />
+        
+        <TimePicker x:Name="timePicker"
+                Time="09:00:00" />
+        
+        <Button Text="Zaplanuj powiadomienie"
+            Clicked="OnScheduleNotificationClicked"
+                            FontSize="20"
+            BackgroundColor="#2196F3"
+            TextColor="White"
+            CornerRadius="30"/>
+
+    </VerticalStackLayout>
     </ContentPage>
 
